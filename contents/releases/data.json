@@ -1,0 +1,15 @@
+[
+    {
+        "version": "V1.0.0",
+        "dates": "02/20/2026",
+        "data": [
+            {
+                "name":"MottiFx.exe",
+                "url":"https://downloads",
+                "status":"READY",
+                "dates":"02/19/2026",
+                "size":"320MB"
+            }
+        ]
+    }
+]

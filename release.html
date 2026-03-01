@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download the latest version of MottiFx video editor."/>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./styles/main.css">
+    <title>MottiFx | Releases</title>
+</head>
+<body class="bg-[#101410] m-auto flex flex-col min-h-screen appearance-none px-6 py-4 w-screen sm:w-5/6 md:w-3/4 lg:w-2/3 xl:w-2/4 2xl:w-3/6">
+    
+    <div id="menubarid"></div>
+    <div class="bg-[#4DFF4D]/30 w-full h-[1px] my-2"></div>
+
+    <header class="mt-8 mb-4">
+        <h1 class="pontano-sans text-[#4DFF4D] text-[42px] font-black leading-tight tracking-tight">
+            Software Releases
+        </h1>
+        <p class="desc-color text-[16px] opacity-80 mt-2">
+            Download the latest stable or beta builds of MottiFx.
+        </p>
+    </header>
+
+    <div id="content-container" class="space-y-16 mb-20">
+        </div>
+
+    <footer id="footerid" class="mt-auto py-10 border-t border-[#4DFF4D]/10 text-center opacity-60 text-sm"/>
+
+<script src="./scripts/main.js"></script>
+<script>
+    loadDocument("menubarid","./comps/menubar.html")
+    loadDocument("footerid","./comps/footer.html")
+
+async function loadReleases() {
+    try {
+        const response = await fetch("./contents/releases/data.json");
+        const data = await response.json();
+        const container = document.getElementById("content-container");
+        let finalHTML = "";
+
+        data.forEach(release => {
+            let rows = "";
+            release.data.forEach(file => {
+                const isStable = file.status.toLowerCase() === 'stable';
+                
+                rows += `
+                    <tr class="group border-b border-[#4DFF4D]/5 hover:bg-[#4DFF4D]/5 transition-all duration-500">
+                        <td class="py-6 px-4">
+                            <div class="flex items-center gap-4 transition-all duration-500 group-hover:translate-x-3">
+                                <div class="w-10 h-10 hidden sm:flex items-center justify-center bg-[#161F16] border border-[#649A64]/30 rounded group-hover:border-[#4DFF4D] group-hover:shadow-[0_0_15px_rgba(77,255,77,0.2)] transition-all duration-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#4DFF4D]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-[#FFA061] font-black tracking-tight text-lg group-hover:text-[#FFB885] transition-colors duration-300">${file.name}</span>
+                                    <span class="text-[10px] text-gray-600 uppercase tracking-[2px] font-bold group-hover:text-[#4DFF4D]/50 transition-colors italic">Integrity Verified</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-6 px-4 text-center">
+                            <span class="relative inline-flex items-center px-3 py-1 text-[10px] font-black uppercase tracking-widest border rounded overflow-hidden transition-all duration-300
+                                ${isStable ? 'text-[#4DFF4D] border-[#4DFF4D]/40 bg-[#4DFF4D]/5' : 'text-[#63A2FF] border-[#63A2FF]/40 bg-[#63A2FF]/5'}
+                                group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(77,255,77,0.15)]">
+                                ${file.status}
+                            </span>
+                        </td>
+                        <td class="py-6 px-4 font-mono text-[11px] text-gray-500 text-center uppercase tracking-tighter opacity-70 group-hover:opacity-100 transition-opacity">
+                            ${file.dates}
+                        </td>
+                        <td class="py-6 px-4 text-right">
+                            <span class="text-gray-300 font-bold tracking-tighter text-md group-hover:text-[#4DFF4D] transition-colors duration-500 italic">${file.size}</span>
+                        </td>
+                        <td class="py-6 px-4 text-right">
+                            <a href="${file.url}" target="_blank" class="inline-flex items-center gap-2 px-5 py-2 bg-transparent border border-[#4DFF4D] text-[#4DFF4D] text-[11px] font-black uppercase tracking-widest hover:bg-[#4DFF4D] hover:text-[#101410] transition-all duration-500 rounded-sm shadow-[4px_4px_0px_rgba(77,255,77,0.1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]">
+                                <span>Download</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            finalHTML += `
+                <div class="mb-24">
+                    <div class="flex items-center gap-6 mb-8 group/title">
+                        <div class="h-14 w-1 bg-[#4DFF4D] group-hover/title:h-16 transition-all duration-500 shadow-[0_0_15px_#4DFF4D]"></div>
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <h2 class="text-5xl font-black text-white tracking-tighter italic uppercase leading-none">
+                                    V${release.version}
+                                </h2>
+                                <span class="bg-[#4DFF4D]/10 text-[#4DFF4D] text-[10px] px-2 py-1 font-bold tracking-[2px] rounded border border-[#4DFF4D]/20 uppercase">Latest Update</span>
+                            </div>
+                            <p class="text-gray-500 font-mono text-[11px] mt-2 uppercase tracking-[3px]">Released on: <span class="text-gray-300">${release.dates}</span></p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto custom-scrollbar border-t border-[#4DFF4D]/10">
+                        <table class="w-full min-w-[800px] border-collapse">
+                            <thead>
+                                <tr class="text-[#649A64]/40 text-[10px] uppercase tracking-[4px] font-black italic">
+                                    <th class="text-left py-8 px-4 font-black">Artifact ID</th>
+                                    <th class="text-center py-8 px-4 font-black">Build State</th>
+                                    <th class="text-center py-8 px-4 font-black">Deployment Date</th>
+                                    <th class="text-right py-8 px-4 font-black">Storage Impact</th>
+                                    <th class="text-right py-8 px-4 font-black">Source</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rows}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = finalHTML;
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+    loadReleases();
+</script>
+</body>
+</html>
