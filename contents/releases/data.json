@@ -5,10 +5,10 @@
         "data": [
             {
                 "name":"MottiFx.exe",
-                "url":"https://downloads",
+                "url":"https://github.com/MottiFx/buildmottifx/releases/download/V1.0.0/MottiFx_Windows.zip",
                 "status":"READY",
                 "dates":"02/19/2026",
-                "size":"320MB"
+                "size":"104MB"
             }
         ]
     }
